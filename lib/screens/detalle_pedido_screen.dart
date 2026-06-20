@@ -132,21 +132,32 @@ class _DetallePedidoScreenState extends State<DetallePedidoScreen> {
           infoCard(
             icon: Icons.location_on,
             title: 'Dirección',
-            content: 'Carretera Libre Tijuana - Tecate Km 30, Tecate, B.C.',
+            content: widget.pedido['direccion']!,
           ),
 
           infoCard(
             icon: Icons.construction,
             title: 'Equipo rentado',
-            content: 'Mini excavadora con operador',
+            content: widget.pedido['equipo']!,
           ),
 
           infoCard(
             icon: Icons.calendar_month,
             title: 'Fecha de entrega',
-            content: '16 de mayo de 2026 - 08:00 AM',
+            content: widget.pedido['fecha']!,
           ),
 
+          infoCard(
+            icon: Icons.phone,
+            title: 'Teléfono',
+            content: widget.pedido['telefono']!,
+          ),
+
+          infoCard(
+            icon: Icons.notes,
+            title: 'Notas',
+            content: widget.pedido['notas']!,
+          ),
           const SizedBox(height: 10),
 
           const Text(

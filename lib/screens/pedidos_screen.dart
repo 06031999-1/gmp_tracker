@@ -17,20 +17,33 @@ class _PedidosScreenState extends State<PedidosScreen> {
       'cliente': 'Constructora del Norte',
       'estado': 'Pendiente',
       'asignado': '',
+      'direccion': 'Blvd. Benito Juárez, Playas de Rosarito, B.C.',
+      'equipo': 'Retroexcavadora',
+      'fecha': '18 de junio de 2026 - 08:00 AM',
+      'telefono': '661-123-4567',
+      'notas': 'Entregar equipo en acceso principal de obra.',
     },
-
     {
       'pedido': '#PED-00049',
       'cliente': 'Grupo Constructor MX',
       'estado': 'Pendiente',
       'asignado': '',
+      'direccion': 'Zona Río, Tijuana, B.C.',
+      'equipo': 'Andamios y tablones',
+      'fecha': '18 de junio de 2026 - 10:30 AM',
+      'telefono': '664-555-8899',
+      'notas': 'Confirmar con encargado antes de descargar.',
     },
-
     {
       'pedido': '#PED-00050',
       'cliente': 'Infraestructura Global',
       'estado': 'Pendiente',
       'asignado': '',
+      'direccion': 'Tecate Centro, Tecate, B.C.',
+      'equipo': 'Generador eléctrico',
+      'fecha': '19 de junio de 2026 - 09:00 AM',
+      'telefono': '665-222-1144',
+      'notas': 'Revisar que el generador lleve cableado completo.',
     },
   ];
 
