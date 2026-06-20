@@ -28,6 +28,7 @@ class _DetallePedidoScreenState extends State<DetallePedidoScreen> {
       setState(() {
         evidenciaImagen = File(imagen.path);
       });
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

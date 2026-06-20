@@ -1,10 +1,26 @@
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+  final int pendientes;
+  final int asignados;
+  final int enRuta;
+  final int entregados;
+  final int recolectados;
+
+  const DashboardScreen({
+    super.key,
+    required this.pendientes,
+    required this.asignados,
+    required this.enRuta,
+    required this.entregados,
+    required this.recolectados,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final int totalPedidos =
+        pendientes + asignados + enRuta + entregados + recolectados;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF4F4F4),
       appBar: AppBar(
@@ -24,15 +40,15 @@ class DashboardScreen extends StatelessWidget {
               color: const Color(0xFF31C37C),
               borderRadius: BorderRadius.circular(25),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Resumen operativo',
                   style: TextStyle(color: Colors.white70, fontSize: 16),
                 ),
-                SizedBox(height: 8),
-                Text(
+                const SizedBox(height: 8),
+                const Text(
                   'GMP Tracker',
                   style: TextStyle(
                     color: Colors.white,
@@ -40,10 +56,10 @@ class DashboardScreen extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Text(
-                  'Control rápido de pedidos, choferes y entregas.',
-                  style: TextStyle(color: Colors.white, fontSize: 15),
+                  'Total de pedidos registrados: $totalPedidos',
+                  style: const TextStyle(color: Colors.white, fontSize: 15),
                 ),
               ],
             ),
@@ -64,17 +80,17 @@ class DashboardScreen extends StatelessWidget {
                 child: statCard(
                   icon: Icons.pending_actions,
                   title: 'Pendientes',
-                  value: '3',
+                  value: pendientes.toString(),
                   color: Colors.orange,
                 ),
               ),
               const SizedBox(width: 15),
               Expanded(
                 child: statCard(
-                  icon: Icons.local_shipping,
-                  title: 'En ruta',
-                  value: '1',
-                  color: Colors.purple,
+                  icon: Icons.assignment_ind,
+                  title: 'Asignados',
+                  value: asignados.toString(),
+                  color: Colors.blue,
                 ),
               ),
             ],
@@ -86,19 +102,43 @@ class DashboardScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: statCard(
-                  icon: Icons.check_circle,
-                  title: 'Entregados',
-                  value: '2',
-                  color: Colors.green,
+                  icon: Icons.local_shipping,
+                  title: 'En ruta',
+                  value: enRuta.toString(),
+                  color: Colors.purple,
                 ),
               ),
               const SizedBox(width: 15),
               Expanded(
                 child: statCard(
-                  icon: Icons.camera_alt,
-                  title: 'Evidencias',
-                  value: '1',
-                  color: Colors.blue,
+                  icon: Icons.check_circle,
+                  title: 'Entregados',
+                  value: entregados.toString(),
+                  color: Colors.green,
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 15),
+
+          Row(
+            children: [
+              Expanded(
+                child: statCard(
+                  icon: Icons.inventory,
+                  title: 'Recolectados',
+                  value: recolectados.toString(),
+                  color: Colors.teal,
+                ),
+              ),
+              const SizedBox(width: 15),
+              Expanded(
+                child: statCard(
+                  icon: Icons.list_alt,
+                  title: 'Total',
+                  value: totalPedidos.toString(),
+                  color: const Color(0xFF31C37C),
                 ),
               ),
             ],
@@ -114,21 +154,22 @@ class DashboardScreen extends StatelessWidget {
           const SizedBox(height: 15),
 
           activityCard(
+            icon: Icons.assignment,
+            title: 'Pedidos registrados',
+            subtitle:
+                'Actualmente existen $totalPedidos pedidos en el sistema.',
+          ),
+
+          activityCard(
             icon: Icons.person,
-            title: 'Pedido asignado',
-            subtitle: 'Carlos Martínez tomó el pedido #PED-00048',
+            title: 'Pedidos asignados',
+            subtitle: '$asignados pedidos fueron asignados a chofer.',
           ),
 
           activityCard(
-            icon: Icons.map,
-            title: 'Ubicación consultada',
-            subtitle: 'Se abrió el mapa del servicio asignado',
-          ),
-
-          activityCard(
-            icon: Icons.photo_camera,
-            title: 'Evidencia registrada',
-            subtitle: 'Se capturó evidencia fotográfica del servicio',
+            icon: Icons.check_circle,
+            title: 'Pedidos entregados',
+            subtitle: '$entregados pedidos se encuentran entregados.',
           ),
         ],
       ),
