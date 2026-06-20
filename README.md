@@ -1,17 +1,52 @@
-# gmp_tracker
+# GMP Tracker
 
-A new Flutter project.
+GMP Tracker es una aplicación móvil desarrollada en Flutter para el seguimiento y gestión de pedidos de renta de equipo y maquinaria de construcción.
 
-## Getting Started
+El proyecto está orientado a mejorar la comunicación entre choferes y personal administrativo, permitiendo visualizar pedidos, asignarlos a un chofer, consultar detalles del servicio, actualizar estados, capturar evidencia fotográfica y visualizar ubicación mediante GPS y mapas interactivos.
 
-This project is a starting point for a Flutter application.
+## Funcionalidades principales
 
-A few resources to get you started if this is your first Flutter project:
+* Splash Screen de bienvenida.
+* Inicio de sesión con validación de campos.
+* Dashboard con indicadores operativos.
+* Lista de pedidos disponibles.
+* Sección de pedidos asignados al chofer.
+* Asignación de pedidos.
+* Detalle completo del pedido.
+* Actualización de estados: Asignado, En ruta, Entregado y Recolectado.
+* Captura de evidencia fotográfica usando cámara.
+* Visualización de ubicación con GPS.
+* Mapa interactivo con OpenStreetMap.
+* Perfil de usuario.
+* Cierre de sesión.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tecnologías utilizadas
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+* Flutter
+* Dart
+* Android Studio
+* Visual Studio Code
+* OpenStreetMap
+* Flutter Map
+* Geolocator
+* Image Picker
+* Git
+
+## Sensores utilizados
+
+* GPS del dispositivo.
+* Cámara del dispositivo.
+
+## Objetivo
+
+Desarrollar una aplicación móvil funcional que facilite el seguimiento y control de pedidos de renta de equipo, mostrando información relevante del cliente, ubicación, estado del servicio y evidencia de entrega o recolección.
+
+## Alcance
+
+El proyecto trabaja con información de ejemplo para demostrar el funcionamiento general del sistema. Puede ampliarse en el futuro con base de datos, autenticación real, notificaciones y backend.
+
+## Alumno
+
+Graciela Yaquelin Duarte Tiznado
+CESUN Universidad
+Desarrollo de Aplicaciones Móviles 2
